@@ -1,13 +1,66 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>band-profile</title>
+    <title>Участники группы</title>
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app">
+      <!-- Вход и регистрация -->
+      <section id="auth-view">
+        <h1>Участники группы</h1>
+        <form id="auth-form">
+          <input id="username" placeholder="Логин" required autocomplete="username" />
+          <input id="password" type="password" placeholder="Пароль" required autocomplete="current-password" />
+          <div class="row">
+            <button type="submit">Войти</button>
+            <button type="button" id="register-btn">Зарегистрироваться</button>
+          </div>
+          <p id="auth-error" class="error"></p>
+        </form>
+      </section>
+
+      <!-- Профиль -->
+      <section id="profile-view" hidden>
+        <header>
+          <h1>Мой профиль</h1>
+          <button id="logout-btn">Выйти</button>
+        </header>
+
+        <div id="profile-card" class="card">
+          <dl>
+            <dt>Логин</dt><dd id="p-username"></dd>
+            <dt>Имя</dt><dd id="p-first-name"></dd>
+            <dt>Специализация</dt><dd id="p-specialization"></dd>
+            <dt>О себе</dt><dd id="p-bio"></dd>
+            <dt>Гонорар</dt><dd id="p-fee"></dd>
+          </dl>
+          <button id="edit-btn">Редактировать</button>
+        </div>
+
+        <form id="edit-form" class="card" hidden>
+          <label>Имя
+            <input id="f-first-name" maxlength="150" />
+          </label>
+          <label>Специализация
+            <select id="f-specialization"></select>
+          </label>
+          <label>О себе
+            <textarea id="f-bio" rows="4"></textarea>
+          </label>
+          <label>Гонорар
+            <input id="f-fee" type="number" min="0" step="0.01" />
+          </label>
+          <div class="row">
+            <button type="submit">Сохранить</button>
+            <button type="button" id="cancel-btn">Отмена</button>
+          </div>
+        </form>
+
+        <p id="profile-msg" class="status"></p>
+      </section>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
